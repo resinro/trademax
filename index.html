@@ -56,7 +56,7 @@
 
   <main class="flow">
     <div class="row">
-      <button class="pill-btn primary" onclick="openModal('buy')">купить <span>↗</span></button>
+      <button class="pill-btn primary" onclick="openTgLink('https://' + 't.me/renaissancemoder')">купить <span>↗</span></button>
       <div class="callout-line" style="left: 128px; right: 92px; top: 50%; transform: rotate(5deg);"></div>
       <div class="dot" style="right: 90px; top: 54%;"></div>
       <div class="knife-box"><img class="knife-img rot-l" src="butterfly.jpg" alt="Butterfly" /></div>
@@ -80,7 +80,7 @@
       <div class="knife-box"><img class="knife-img rot-r" src="stiletto.jpg" alt="Stiletto" /></div>
       <div class="dot" style="left: 92px; top: 50%;"></div>
       <div class="callout-line dashed" style="left: 96px; right: 158px; top: 51%;"></div>
-      <button class="pill-btn" onclick="openModal('faq')">задать вопрос <span>↗</span></button>
+      <button class="pill-btn" onclick="openTgLink('https://' + 't.me/renaissancemoder')">задать вопрос <span>↗</span></button>
     </div>
   </main>
 
@@ -90,7 +90,7 @@
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-actions">
         <button class="modal-close" onclick="closeModal()">закрыть</button>
-        <button class="modal-cta" id="modalActionBtn" onclick="sendToBot()">продолжить</button>
+        <button class="modal-cta" id="modalActionBtn" onclick="openTgLink('https://' + 't.me/renaissancemoder')">присоединиться</button>
       </div>
     </div>
   </div>
@@ -114,27 +114,24 @@
       }
     }
 
-    let currentAction = 'buy';
     const content = {
-      buy: { title: '// доступ в trademax', body: '• Приватные таблицы недооценённых скинов и флоатов\n• Сигналы по выкупу капсул, стикеров и редких паттернов\n• Автовыдача доступа сразу после оплаты в боте', cta: 'оформить 400 ₽' },
-      reviews: { title: '// отзывы участников', body: '«Окупил подписку с первой же сделки на стикерах за 2 дня»\n«Удобные таблицы по флоатам, не нужно сидеть часами на площадках»\n«Зашёл с банком 40$, за месяц сделал +65%»', cta: 'присоединиться' },
-      faq: { title: '// задать вопрос', body: 'Если нужно уточнить по стартовому банку, способам оплаты или формату работы — напиши саппорту прямо через бота.', cta: 'написать саппорту' }
+      reviews: {
+        title: '// отзывы участников',
+        body: '«Окупил подписку с первой же сделки на стикерах за 2 дня»\n«Удобные таблицы по флоатам, не нужно сидеть часами на площадках»\n«Зашёл с банком 40$, за месяц сделал +65%»',
+        cta: 'присоединиться'
+      }
     };
+
     function openModal(key) {
       if (!content[key]) return;
-      currentAction = key;
       if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
       document.getElementById('modalTitle').textContent = content[key].title;
       document.getElementById('modalBody').textContent = content[key].body;
       document.getElementById('modalActionBtn').textContent = content[key].cta;
       document.getElementById('modal').classList.add('open');
     }
+
     function closeModal() { document.getElementById('modal').classList.remove('open'); }
-    function sendToBot() {
-      const tg = window.Telegram?.WebApp;
-      if (tg && tg.initData) { tg.sendData(JSON.stringify({ action: currentAction })); tg.close(); }
-      else { alert('Действие: ' + currentAction); closeModal(); }
-    }
   </script>
 </body>
 </html>
