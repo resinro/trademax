@@ -14,7 +14,7 @@
     .hero-sub { font-family: monospace; font-size: 13px; font-weight: 600; color: #171717; }
     .flow { display: flex; flex-direction: column; gap: 24px; max-width: 420px; width: 100%; margin: 0 auto; }
     .row { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 96px; }
-    .pill-btn { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 22px; border-radius: 999px; font-family: monospace; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease; border: 1px solid rgba(0, 0, 0, 0.22); background: rgba(255, 255, 255, 0.95); color: #0a0a0a; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05); }
+    .pill-btn { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 22px; border-radius: 999px; font-family: monospace; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease; border: 1px solid rgba(0, 0, 0, 0.22); background: rgba(255, 255, 255, 0.95); color: #0a0a0a; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05); text-decoration: none; }
     .pill-btn:hover { transform: translateY(-2px) scale(1.03); border-color: rgba(0, 0, 0, 0.45); }
     .pill-btn:active { transform: scale(0.96); }
     .pill-btn.primary { background: linear-gradient(135deg, #262626 0%, #000000 100%); color: #ffffff; border: none; font-size: 13.5px; padding: 18px 34px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24); }
@@ -25,21 +25,13 @@
     .rot-l { transform: rotate(-10deg) scale(1.05); }
     .rot-r { transform: rotate(9deg) scale(1.05); }
 
-    /* Анимация пульсации полосок и точек */
-    @keyframes linePulse {
-      0%, 100% { opacity: 0.25; }
-      50% { opacity: 0.95; }
-    }
-    @keyframes dotPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.45); }
-      50% { transform: scale(1.35); box-shadow: 0 0 0 6px rgba(0, 0, 0, 0); }
-    }
+    @keyframes linePulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+    @keyframes dotPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.45); } 50% { transform: scale(1.35); box-shadow: 0 0 0 6px rgba(0, 0, 0, 0); } }
 
     .callout-line { position: absolute; height: 1.5px; background: #000000; z-index: 3; pointer-events: none; animation: linePulse 2.2s ease-in-out infinite; }
     .callout-line.dashed { background: none; border-top: 1.5px dashed #000000; }
     .dot { position: absolute; width: 6px; height: 6px; background: #000000; border: 1.5px solid #ffffff; border-radius: 50%; z-index: 4; animation: dotPulse 2.2s ease-in-out infinite; }
 
-    /* Лёгкая задержка пульса по строкам для эффекта живого ритма */
     .row:nth-child(2) .callout-line, .row:nth-child(2) .dot { animation-delay: 0.4s; }
     .row:nth-child(3) .callout-line, .row:nth-child(3) .dot { animation-delay: 0.8s; }
     .row:nth-child(4) .callout-line, .row:nth-child(4) .dot { animation-delay: 1.2s; }
@@ -74,7 +66,7 @@
       <div class="knife-box"><img class="knife-img rot-r" src="karambit.jpg" alt="Karambit" /></div>
       <div class="dot" style="left: 92px; top: 50%;"></div>
       <div class="callout-line dashed" style="left: 96px; right: 178px; top: 51%;"></div>
-      <button class="pill-btn" onclick="openModal('trading')">что такое трейдинг <span>→</span></button>
+      <button class="pill-btn" onclick="openTgLink('https://' + 't.me/renaissancecsgo/4')">что такое трейдинг <span>→</span></button>
     </div>
 
     <div class="row">
@@ -112,14 +104,24 @@
     };
     document.head.appendChild(tgScript);
 
+    function openTgLink(url) {
+      const tg = window.Telegram?.WebApp;
+      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, '_blank');
+      }
+    }
+
     let currentAction = 'buy';
     const content = {
       buy: { title: '// доступ в trademax', body: '• Приватные таблицы недооценённых скинов и флоатов\n• Сигналы по выкупу капсул, стикеров и редких паттернов\n• Автовыдача доступа сразу после оплаты в боте', cta: 'оформить 400 ₽' },
-      trading: { title: '// что такое трейдинг в CS2', body: 'Это покупка скинов, кейсов и стикеров дешевле рынка (по редким флоатам, паттернам или разнице цен между площадками) и их перепродажа с профитом от 10% до 40% за сделку.', cta: 'начать за 400 ₽' },
       reviews: { title: '// отзывы участников', body: '«Окупил подписку с первой же сделки на стикерах за 2 дня»\n«Удобные таблицы по флоатам, не нужно сидеть часами на площадках»\n«Зашёл с банком 40$, за месяц сделал +65%»', cta: 'присоединиться' },
       faq: { title: '// задать вопрос', body: 'Если нужно уточнить по стартовому банку, способам оплаты или формату работы — напиши саппорту прямо через бота.', cta: 'написать саппорту' }
     };
     function openModal(key) {
+      if (!content[key]) return;
       currentAction = key;
       if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
       document.getElementById('modalTitle').textContent = content[key].title;
@@ -136,5 +138,3 @@
   </script>
 </body>
 </html>
-
-
