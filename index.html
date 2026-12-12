@@ -28,7 +28,7 @@
     .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 420px; background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.14); border-radius: 24px; padding: 24px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); }
     .modal-title { font-family: monospace; font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #000000; }
-    .modal-body { font-size: 14px; line-height: 1.55; color: #404040; margin-bottom: 20px; }
+    .modal-body { font-size: 14px; line-height: 1.6; color: #404040; margin-bottom: 20px; white-space: pre-line; }
     .modal-actions { display: flex; gap: 10px; }
     .modal-close { flex: 1; padding: 13px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.22); background: transparent; color: #000000; font-family: monospace; font-size: 12px; cursor: pointer; }
     .modal-cta { flex: 1; padding: 13px; border-radius: 999px; border: none; background: #000000; color: #ffffff; font-family: monospace; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -113,25 +113,18 @@
       g.addColorStop(0, '#a3a3a3'); g.addColorStop(0.5, '#525252'); g.addColorStop(1, '#d4d4d4');
       return g;
     }
-    // 1. Детализированная Бабочка (собранные в открытом виде рукояти с защёлкой и многогранный клинок)
+
     (function() {
       const ctx = setupCanvas('c-butterfly');
       ctx.save(); ctx.translate(102, 48); ctx.rotate(-0.14); ctx.translate(-102, -48);
-      // Защёлка (latch) на конце нижней рукояти
       ctx.fillStyle = '#3f3f46'; ctx.beginPath(); ctx.roundRect(8, 49, 10, 5, 2.5); ctx.fill();
-      // Верхняя и нижняя рукояти сведены вплотную друг к другу (открытый нож)
       const handles = new Array(34, 46);
       handles.forEach((y, idx) => {
-        ctx.save();
-        ctx.translate(86, y + 4.5);
-        ctx.rotate(idx === 0 ? -0.04 : 0.04);
-        ctx.translate(-86, -(y + 4.5));
+        ctx.save(); ctx.translate(86, y + 4.5); ctx.rotate(idx === 0 ? -0.04 : 0.04); ctx.translate(-86, -(y + 4.5));
         ctx.fillStyle = '#141414'; ctx.strokeStyle = '#3f3f46'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.roundRect(16, y, 70, 9.5, 4.5); ctx.fill(); ctx.stroke();
         ctx.shadowColor = 'transparent';
-        // Внутренний вырез (skeletonized)
         ctx.fillStyle = '#27272a'; ctx.beginPath(); ctx.roundRect(22, y + 2.5, 56, 4.5, 2); ctx.fill();
-        // Заклёпки и винты
         const rivets = new Array(26, 38, 50, 62, 74);
         rivets.forEach(rx => {
           ctx.fillStyle = '#09090b'; ctx.beginPath(); ctx.arc(rx, y + 4.75, 2.1, 0, Math.PI * 2); ctx.fill();
@@ -139,39 +132,32 @@
         });
         ctx.restore();
       });
-      // Шарнирный узел (болт + пятка клинка)
       ctx.shadowColor = 'rgba(0,0,0,0.22)';
       ctx.fillStyle = '#27272a'; ctx.beginPath(); ctx.roundRect(81, 35, 11, 20, 3); ctx.fill();
       ctx.shadowColor = 'transparent';
       const pivots = new Array(39, 51);
-      pivots.forEach(py => {
+      pivets.forEach(py => {
         ctx.fillStyle = '#52525b'; ctx.beginPath(); ctx.arc(86, py, 3.2, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#d4d4d8'; ctx.beginPath(); ctx.arc(86, py, 1.3, 0, Math.PI * 2); ctx.fill();
       });
-      // Многогранный клинок Butterfly
       ctx.shadowColor = 'rgba(0,0,0,0.25)';
       ctx.fillStyle = darkBlade(ctx, 90, 32, 194, 58);
       ctx.beginPath(); ctx.moveTo(90, 36); ctx.lineTo(156, 33); ctx.quadraticCurveTo(178, 34, 194, 45);
       ctx.quadraticCurveTo(175, 55, 132, 54); ctx.lineTo(90, 54); ctx.closePath(); ctx.fill();
       ctx.shadowColor = 'transparent';
-      // Верхний фальш-спуск (swedge) и дол
       ctx.fillStyle = 'rgba(255,255,255,0.08)';
       ctx.beginPath(); ctx.moveTo(92, 36); ctx.lineTo(156, 33); ctx.lineTo(192, 44); ctx.lineTo(152, 40); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#09090b'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(98, 43); ctx.lineTo(148, 42); ctx.stroke();
       ctx.strokeStyle = '#71717a'; ctx.lineWidth = 0.8;
       ctx.beginPath(); ctx.moveTo(98, 42); ctx.lineTo(148, 41); ctx.stroke();
-      // Острая металлическая кромка
       ctx.strokeStyle = bevelGrad(ctx, 92, 52, 192, 45); ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(92, 52.5); ctx.quadraticCurveTo(152, 52, 192, 45); ctx.stroke();
       ctx.restore();
     })();
-
-    // 2. Детализированный Керамбит (кольцо с фаской, эргономичные выемки, двойной спуск клинка)
     (function() {
       const ctx = setupCanvas('c-karambit');
       ctx.save(); ctx.translate(100, 48); ctx.rotate(0.1); ctx.translate(-100, -48);
-      // Кольцо с объёмной фаской
       ctx.strokeStyle = '#121212'; ctx.lineWidth = 7;
       ctx.beginPath(); ctx.arc(32, 48, 14.5, 0, Math.PI * 2); ctx.stroke();
       ctx.shadowColor = 'transparent';
@@ -179,13 +165,11 @@
       ctx.beginPath(); ctx.arc(32, 48, 12, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeStyle = '#3f3f46'; ctx.lineWidth = 0.9;
       ctx.beginPath(); ctx.arc(32, 48, 17.5, 0, Math.PI * 2); ctx.stroke();
-      // Анатомическая рукоять с подпальцевыми выемками
       ctx.shadowColor = 'rgba(0,0,0,0.24)';
       ctx.fillStyle = '#141414';
       ctx.beginPath(); ctx.moveTo(45, 40); ctx.quadraticCurveTo(68, 27, 97, 32);
       ctx.lineTo(93, 51); ctx.quadraticCurveTo(80, 47, 70, 50); ctx.quadraticCurveTo(58, 48, 47, 54); ctx.closePath(); ctx.fill();
       ctx.shadowColor = 'transparent';
-      // Текстура накладки и винты
       ctx.strokeStyle = '#27272a'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(52, 43); ctx.quadraticCurveTo(70, 34, 90, 37); ctx.stroke();
       const kPins = new Array(58, 76);
@@ -194,13 +178,11 @@
         ctx.fillStyle = '#09090b'; ctx.beginPath(); ctx.arc(kx, ky, 2.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#a1a1aa'; ctx.beginPath(); ctx.arc(kx, ky, 1.2, 0, Math.PI * 2); ctx.fill();
       });
-      // Изогнутый коготь со спуском и ребром жёсткости
       ctx.shadowColor = 'rgba(0,0,0,0.25)';
       ctx.fillStyle = darkBlade(ctx, 92, 30, 174, 78);
       ctx.beginPath(); ctx.moveTo(97, 31); ctx.quadraticCurveTo(140, 36, 174, 75);
       ctx.quadraticCurveTo(140, 58, 93, 51); ctx.closePath(); ctx.fill();
       ctx.shadowColor = 'transparent';
-      // Центральное ребро клинка и блик по обуху
       ctx.strokeStyle = '#52525b'; ctx.lineWidth = 1.1;
       ctx.beginPath(); ctx.moveTo(96, 40); ctx.quadraticCurveTo(136, 45, 171, 73); ctx.stroke();
       ctx.strokeStyle = bevelGrad(ctx, 97, 32, 172, 73); ctx.lineWidth = 1.5;
@@ -208,7 +190,6 @@
       ctx.restore();
     })();
 
-    // 3. Детализированный M9 Bayonet (зубья пилы, дол, отверстие под кусачки, ребристая рукоять)
     (function() {
       const ctx = setupCanvas('c-m9');
       ctx.save(); ctx.translate(102, 48); ctx.rotate(-0.15); ctx.translate(-102, -48);
@@ -239,7 +220,6 @@
       ctx.restore();
     })();
 
-    // 4. Детализированный Стилет (S-гарда с шариками, перламутрово-чёрная рукоять с пинами, ромбовидный клинок)
     (function() {
       const ctx = setupCanvas('c-stiletto');
       ctx.save(); ctx.translate(102, 48); ctx.rotate(0.13); ctx.translate(-102, -48);
@@ -274,28 +254,27 @@
 
     let currentAction = 'buy';
     const content = {
-      buy: { title: '// доступ в trademax', body: '• Приватные таблицы недооценённых скинов и флоатов<br>• Сигналы по выкупу капсул, стикеров и редких паттернов<br>• Автовыдача доступа сразу после оплаты в боте', cta: 'оформить 400 ₽' },
-trading: { title: '// что такое трейдинг в CS2', body: 'Это покупка скинов, кейсов и стикеров дешевле рынка (по редким флоатам, паттернам или разнице цен между площадками) и их перепродажа с профитом от 10% до 40% за сделку.', cta: 'начать за 400 ₽' },
-reviews: { title: '// отзывы участников', body: '«Окупил подписку с первой же сделки на стикерах за 2 дня»
-«Удобные таблицы по флоатам, не нужно сидеть часами на площадках»
-«Зашёл с банком 40$, за месяц сделал +65%»', cta: 'присоединиться' },
-faq: { title: '// задать вопрос', body: 'Если нужно уточнить по стартовому банку, способам оплаты или формату работы — напиши саппорту прямо через бота.', cta: 'написать саппорту' }
-};
-function openModal(key) {
-currentAction = key;
-if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-document.getElementById('modalTitle').textContent = content[key].title;
-document.getElementById('modalBody').innerHTML = content[key].body;
-document.getElementById('modalActionBtn').textContent = content[key].cta;
-document.getElementById('modal').classList.add('open');
-}
-function closeModal() { document.getElementById('modal').classList.remove('open'); }
-function sendToBot() {
-const tg = window.Telegram?.WebApp;
-if (tg && tg.initData) { tg.sendData(JSON.stringify({ action: currentAction })); tg.close(); }
-else { alert('Действие: ' + currentAction); closeModal(); }
-}
-      </script>
+      buy: { title: '// доступ в trademax', body: '• Приватные таблицы недооценённых скинов и флоатов\n• Сигналы по выкупу капсул, стикеров и редких паттернов\n• Автовыдача доступа сразу после оплаты в боте', cta: 'оформить 400 ₽' },
+      trading: { title: '// что такое трейдинг в CS2', body: 'Это покупка скинов, кейсов и стикеров дешевле рынка (по редким флоатам, паттернам или разнице цен между площадками) и их перепродажа с профитом от 10% до 40% за сделку.', cta: 'начать за 400 ₽' },
+      reviews: { title: '// отзывы участников', body: '«Окупил подписку с первой же сделки на стикерах за 2 дня»\n«Удобные таблицы по флоатам, не нужно сидеть часами на площадках»\n«Зашёл с банком 40$, за месяц сделал +65%»', cta: 'присоединиться' },
+      faq: { title: '// задать вопрос', body: 'Если нужно уточнить по стартовому банку, способам оплаты или формату работы — напиши саппорту прямо через бота.', cta: 'написать саппорту' }
+    };
+    function openModal(key) {
+      currentAction = key;
+      if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
+      document.getElementById('modalTitle').textContent = content[key].title;
+      document.getElementById('modalBody').textContent = content[key].body;
+      document.getElementById('modalActionBtn').textContent = content[key].cta;
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+    function sendToBot() {
+      const tg = window.Telegram?.WebApp;
+      if (tg && tg.initData) { tg.sendData(JSON.stringify({ action: currentAction })); tg.close(); }
+      else { alert('Действие: ' + currentAction); closeModal(); }
+    }
+  </script>
 </body>
 </html>
+
 
