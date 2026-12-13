@@ -35,15 +35,6 @@
     .row:nth-child(2) .callout-line, .row:nth-child(2) .dot { animation-delay: 0.4s; }
     .row:nth-child(3) .callout-line, .row:nth-child(3) .dot { animation-delay: 0.8s; }
     .row:nth-child(4) .callout-line, .row:nth-child(4) .dot { animation-delay: 1.2s; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.48); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; z-index: 50; padding: 16px; }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 420px; background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.14); border-radius: 24px; padding: 24px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); }
-    .modal-title { font-family: monospace; font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #000000; }
-    .modal-body { font-size: 14px; line-height: 1.6; color: #404040; margin-bottom: 20px; white-space: pre-line; }
-    .modal-actions { display: flex; gap: 10px; }
-    .modal-close { flex: 1; padding: 13px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.22); background: transparent; color: #000000; font-family: monospace; font-size: 12px; cursor: pointer; }
-    .modal-cta { flex: 1; padding: 13px; border-radius: 999px; border: none; background: #000000; color: #ffffff; font-family: monospace; font-size: 12px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -70,7 +61,7 @@
     </div>
 
     <div class="row">
-      <button class="pill-btn" onclick="openModal('reviews')">отзывы <span>↗</span></button>
+      <button class="pill-btn" onclick="openTgLink('https://' + 't.me/+zO3iEmRGvAViOTcy')">отзывы <span>↗</span></button>
       <div class="callout-line dashed" style="left: 114px; right: 92px; top: 53%; transform: rotate(5deg);"></div>
       <div class="dot" style="right: 90px; top: 58%;"></div>
       <div class="knife-box"><img class="knife-img rot-l" src="m9.jpg" alt="M9 Bayonet" /></div>
@@ -83,17 +74,6 @@
       <button class="pill-btn" onclick="openTgLink('https://' + 't.me/renaissancemoder')">задать вопрос <span>↗</span></button>
     </div>
   </main>
-
-  <div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()">
-    <div class="modal-card">
-      <div class="modal-title" id="modalTitle"></div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-actions">
-        <button class="modal-close" onclick="closeModal()">закрыть</button>
-        <button class="modal-cta" id="modalActionBtn" onclick="openTgLink('https://' + 't.me/renaissancemoder')">присоединиться</button>
-      </div>
-    </div>
-  </div>
 
   <script>
     const tgScript = document.createElement('script');
@@ -113,25 +93,6 @@
         window.open(url, '_blank');
       }
     }
-
-    const content = {
-      reviews: {
-        title: '// отзывы участников',
-        body: '«Окупил подписку с первой же сделки на стикерах за 2 дня»\n«Удобные таблицы по флоатам, не нужно сидеть часами на площадках»\n«Зашёл с банком 40$, за месяц сделал +65%»',
-        cta: 'присоединиться'
-      }
-    };
-
-    function openModal(key) {
-      if (!content[key]) return;
-      if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-      document.getElementById('modalTitle').textContent = content[key].title;
-      document.getElementById('modalBody').textContent = content[key].body;
-      document.getElementById('modalActionBtn').textContent = content[key].cta;
-      document.getElementById('modal').classList.add('open');
-    }
-
-    function closeModal() { document.getElementById('modal').classList.remove('open'); }
   </script>
 </body>
 </html>
